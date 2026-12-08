@@ -1,3 +1,4 @@
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -23,14 +24,16 @@ def home():
     if not jd_text or not files:
         return render_template("index.html", error="Please add a job description and at least one resume.", jd=jd_text)
 
-    job = parse_job(jd_text)  # LLM 1 (once)
+    try:
+        job = parse_job(jd_text)  # LLM 1 (once)
+    except Exception as e:
+        return render_template("index.html", error=f"Could not read the job description: {e}", jd=jd_text)
 
     results = []
     skipped = []
     temp_folder = Path(tempfile.mkdtemp())
 
     for i, file in enumerate(files):
-        # folder upload gives names like "resumes/abc.pdf", so take only the last part
         original_name = Path(file.filename).name
         suffix = Path(original_name).suffix.lower()
 
@@ -60,7 +63,11 @@ def home():
         except Exception as e:
             skipped.append(f"{original_name} ({e})")
 
+    shutil.rmtree(temp_folder, ignore_errors=True)
+
     results.sort(key=get_score, reverse=True)
     return render_template("index.html", results=results, skipped=skipped, job=job, jd=jd_text)
 
 
+if __name__ == "__main__":
+    app.run(debug=False)
