@@ -81,6 +81,10 @@ class Experience(BaseModel):
     description: str | None = None
     skills_used: list[str] = []
 
+class Project(BaseModel):
+    name: str | None = None
+    description: str | None = None
+    tech_stack: list[str] = []
 
 class Resume(BaseModel):
     name: str | None = None
@@ -90,7 +94,7 @@ class Resume(BaseModel):
     skills: list[str] = []
     experiences: list[Experience] = []
     education: list[str] = []
-    projects: list[str] = []
+    projects: list[Project] = []
     certifications: list[str] = []
 
 
@@ -101,6 +105,11 @@ class MatchResult(BaseModel):
     missing_skills: list[str] = []
     experience_met: bool
     verdict: str
+
+class Education(BaseModel):
+    degree: str | None = None
+    college: str | None = None
+    year: str | None = None
 
 #---------------------helper:llm call----------------------
 # def ask_ai(system_prompt,user_prompt,model_cls):
