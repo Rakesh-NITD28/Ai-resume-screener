@@ -61,7 +61,7 @@ def home():
                 "verdict": result.verdict,
             })
         except Exception as e:
-            skipped.append(f"{original_name} ({e})")
+            skipped.append(f"{original_name} (could not be read, try again)")
 
     shutil.rmtree(temp_folder, ignore_errors=True)
 
