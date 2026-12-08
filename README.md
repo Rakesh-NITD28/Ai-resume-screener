@@ -132,7 +132,7 @@ Open http://127.0.0.1:5000
 - [ ] OCR support for scanned PDFs
 - [ ] Export ranking to CSV or Excel
 - [ ] Multiple saved JD templates
-- [ ] Separate weights for required and preferred skills
+- [ ] Separate weights for required and preferred skills.
 
 ## Author
 
